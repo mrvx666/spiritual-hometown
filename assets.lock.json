@@ -1,0 +1,12 @@
+{
+  "repo": "mrvx666/china-102-cities-pixel-art",
+  "ref": "main",
+  "commit": "98b457072f77de062cf7d1c92c635c197706bf62",
+  "expectedWebpCount": 102,
+  "paths": {
+    "webpDir": "webp",
+    "pixelPlayer": "code16bit/player.js",
+    "pixelData": "code16bit/data.all.js",
+    "citiesJson": "data/cities.json"
+  }
+}

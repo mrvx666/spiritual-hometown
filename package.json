@@ -1,0 +1,28 @@
+{
+  "name": "spiritual-hometown",
+  "version": "2.8.0",
+  "private": true,
+  "description": "测测你的精神籍贯 — 34省×102宝藏小城离线互动H5小红书小工具（与外部像素画素材库彻底解耦）",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-assets.mjs",
+    "sync:latest": "node scripts/sync-assets.mjs --latest --force",
+    "build": "node scripts/build.mjs --target=all",
+    "build:hd": "node scripts/build.mjs --target=hd",
+    "build:pixel": "node scripts/build.mjs --target=code16bit",
+    "dev:hd": "node scripts/dev-server.mjs --target=hd --port=8765",
+    "dev:pixel": "node scripts/dev-server.mjs --target=code16bit --port=8766"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "minitool",
+    "offline-h5",
+    "pixel-art",
+    "china-cities",
+    "quiz"
+  ],
+  "license": "MIT"
+}

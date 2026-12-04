@@ -1,0 +1,11 @@
+# Build & external asset cache (synced from mrvx666/china-102-cities-pixel-art)
+.cache/
+dist/
+releases/
+*.zip
+
+# Local tooling / OS junk
+.skill/
+node_modules/
+.DS_Store
+Thumbs.db

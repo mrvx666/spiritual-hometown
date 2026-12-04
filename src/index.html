@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>测测你的精神籍贯</title>
+  <meta name="description" content="测测你的灵魂到底属于哪座小城" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-wrap">
+    <div class="container">
+      <header class="top-bar">
+        <div class="brand-group">
+          <button id="btn-brand-home" type="button" class="brand-home-title" aria-label="返回首页"><span class="brand-hash">#</span>测测你的精神籍贯</button>
+        </div>
+        <button id="btn-sound" type="button" class="sound-btn" aria-label="切换音效">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">音效开</span>
+        </button>
+      </header>
+
+      <!-- ==================== 视图 1：首页（主体：测测你的精神籍贯） ==================== -->
+      <main id="view-home" style="display:flex;flex-direction:column;align-items:center;">
+        <section class="card-shell animate-card" style="width:100%;">
+          <div class="stripe-accent"></div>
+          <div class="notch-left"></div>
+          <div class="notch-right"></div>
+
+          <div class="card-body">
+            <div class="stamp">
+              <span>DNA · 34</span>
+              <span style="font-size:9px;opacity:.8;">CHINA</span>
+              <span style="font-size:8px;">精神籍贯</span>
+            </div>
+
+            <div style="display:flex;justify-content:flex-start;margin-bottom:6px;">
+              <span class="soft-badge">🧬 34省混血成分检测</span>
+            </div>
+
+            <svg viewBox="0 0 320 166" class="hero-art" aria-label="纸飞机与山丘明信片插画">
+              <defs>
+                <linearGradient id="skyG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF4EC" />
+                  <stop offset="100%" stop-color="#FFE9F0" />
+                </linearGradient>
+                <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FF9E7D" />
+                  <stop offset="100%" stop-color="#FF6B81" />
+                </linearGradient>
+                <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFB86C" />
+                  <stop offset="100%" stop-color="#FF7F50" />
+                </linearGradient>
+                <clipPath id="heroClip">
+                  <rect x="8" y="8" width="304" height="150" rx="22" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#heroClip)">
+                <rect x="8" y="8" width="304" height="150" rx="22" fill="url(#skyG)" />
+                <circle cx="244" cy="48" r="20" fill="#FFD166" />
+                <circle cx="244" cy="48" r="28" fill="#FFD166" opacity="0.22" />
+                <path d="M68 42 L71 50 L79 53 L71 56 L68 64 L65 56 L57 53 L65 50 Z" fill="#FF2442" opacity="0.8" />
+                <path d="M270 86 L272 91 L277 93 L272 95 L270 100 L268 95 L263 93 L268 91 Z" fill="#16B89A" opacity="0.85" />
+                <path d="M40 120 C88 114, 108 64, 152 66 C174 68, 182 80, 194 72" fill="none" stroke="#16B89A" stroke-width="2.6" stroke-dasharray="5 6" stroke-linecap="round" />
+                <g transform="translate(186, 46) rotate(-14)">
+                  <g class="float-slow">
+                    <polygon points="0,18 42,4 16,25" fill="#FFFFFF" stroke="#1F2329" stroke-width="1.4" stroke-linejoin="round" />
+                    <polygon points="16,25 42,4 28,32" fill="#FFE3E8" stroke="#1F2329" stroke-width="1.4" stroke-linejoin="round" />
+                    <polygon points="16,25 18,34 23,29" fill="#FF2442" opacity="0.88" />
+                  </g>
+                </g>
+                <path d="M8 130 Q84 86 164 126 T312 114 L312 158 L8 158 Z" fill="url(#hill1)" opacity="0.82" />
+                <path d="M8 140 Q114 102 214 138 T312 128 L312 158 L8 158 Z" fill="url(#hill2)" />
+                <circle cx="92" cy="126" r="5" fill="#FFFFFF" />
+                <circle cx="92" cy="126" r="2.2" fill="#FF2442" />
+                <circle cx="226" cy="122" r="4.5" fill="#FFFFFF" />
+                <circle cx="226" cy="122" r="2" fill="#16B89A" />
+              </g>
+            </svg>
+
+            <h1 class="hero-title">
+              <span class="highlighter">测测你的精神籍贯</span>
+            </h1>
+
+            <p class="hero-sub">
+              也许你肉身在一个省，但灵魂早已混血了好几个地方！147 题动态追问拆解你的 34 省成分比例，顺手解锁隐藏本命城 📮
+            </p>
+
+            <div class="tag-row">
+              <span class="mini-pill pill-gray">#全国34省混血比例</span>
+              <span class="mini-pill pill-red">#毒舌侦探吐槽</span>
+              <span class="mini-pill pill-mint">#测后解锁本命宝藏城</span>
+            </div>
+
+            <div style="margin-top:24px;">
+              <button id="btn-start" type="button" class="btn-primary">
+                立即开测 · 测我的精神籍贯
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="home-footer-pill">
+          <span>覆盖全国 <strong style="color:var(--ink);">34 省</strong> · <strong style="color:var(--ink);">102 座</strong>宝藏小城</span>
+        </div>
+      </main>
+
+      <!-- ==================== 视图 2：答题页（6–14 题灵魂坐标雷达动态追问） ==================== -->
+      <section id="view-quiz" class="hidden">
+        <!-- 轻盈侦探吐槽对话气泡（选完选项弹性弹出） -->
+        <div id="quiz-roast-wrap" class="roast-bubble-row hidden">
+          <span class="roast-avatar-light" aria-hidden="true">🕵️</span>
+          <div class="roast-speech">
+            <span id="quiz-roast-text"></span>
+          </div>
+        </div>
+
+        <div id="quiz-tags-wrap" class="tags-strip hidden"></div>
+
+        <div id="quiz-card-container" class="card-shell animate-card">
+          <div class="stripe-accent"></div>
+          <!-- 融入卡片顶部的极细进度条 -->
+          <div class="card-progress-track">
+            <div id="quiz-progress-bar" class="card-progress-fill" style="width:8%;"></div>
+          </div>
+          <div class="card-body" style="padding-top:18px;">
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <button id="btn-quiz-back" type="button" class="circle-back" style="width:44px;height:44px;font-size:20px;" aria-label="返回上一题">‹</button>
+                <span id="quiz-cat-badge" class="mini-pill pill-mint">🗣️ 语 · 方言</span>
+              </div>
+              <span id="quiz-progress-pct" style="font-size:12px;font-weight:800;color:var(--light);font-variant-numeric:tabular-nums;">第 1 题 · 最多 14 题</span>
+            </div>
+
+            <h2 id="quiz-question-text" class="q-title">加载中...</h2>
+            <div id="quiz-options-list" class="options-list"></div>
+
+            <div class="q-footer">
+              <span>灵魂坐标雷达正在实时捕捉线索…</span>
+              <button id="btn-undo-step" type="button" class="hidden text-link-red" style="font-size:11.5px;">撤回上题</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 3：精神籍贯成分结果页 ==================== -->
+      <section id="view-result" class="hidden">
+        <div id="result-card-shell" class="card-shell skin-accent animate-card">
+          <div id="result-stripe" class="stripe-accent"></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span id="res-header-badge" class="brand-pill" style="font-size:11px;">🧬 精神籍贯 · 地理DNA成分表</span>
+              <span id="res-rarity-badge" class="mini-pill pill-amber">✨ 跨省混血</span>
+            </div>
+
+            <div id="res-dna-hero-box" class="dna-hero-box">
+              <div style="font-size:11px;font-weight:700;color:var(--light);">经灵魂坐标雷达测算 · 你的精神籍贯成分为</div>
+              <div id="res-formula-headline" class="dna-formula"></div>
+              <div id="res-persona-title" class="persona-pill"></div>
+              <p id="res-summary-desc" class="dna-desc"></p>
+            </div>
+
+            <div class="sec-title">
+              <span>📊 34 省精神 DNA 成分占比</span>
+            </div>
+            <div id="res-stacked-bar" class="stacked-bar"></div>
+            <div id="res-breakdown-list" class="breakdown-list"></div>
+
+            <div class="sec-title">
+              <span>🏷️ 实锤你精神籍贯的线索词</span>
+            </div>
+            <div id="res-dna-tags" class="tags-strip" style="margin-bottom:2px;"></div>
+
+            <!-- 一键直接发送笔记（自动附带标题、文案与 3:4 成分图，支持保存成分图） -->
+            <div class="note-publish-row">
+              <button id="btn-download-card" type="button" class="btn-share-red btn-note-full">📝 发笔记 / 保存成分图</button>
+            </div>
+
+            <!-- 方案2：一级结果页直接露出的带图横滑「天选之城」预告卡 -->
+            <div class="teaser-wrap">
+              <div class="teaser-head">
+                <span id="teaser-title-label" class="teaser-title">🔄 你的天选反差城</span>
+                <div class="treasure-mode-switch" role="group" aria-label="天选之城推荐模式">
+                  <button type="button" class="tm-btn active" data-treasure-mode="opposite">反差逃离</button>
+                  <button type="button" class="tm-btn" data-treasure-mode="same">同频老家</button>
+                </div>
+              </div>
+              <div class="teaser-sub-row">
+                <span id="teaser-mode-hint" class="teaser-mode-hint">跨大区反差推荐 · 换种活法去远方</span>
+                <span id="teaser-rank-label" class="teaser-rank-hint">左右滑换城 ›</span>
+              </div>
+
+              <div id="teaser-card-stage" class="teaser-card-stage">
+                <div id="teaser-art-banner" class="city-art-banner"></div>
+                <div class="teaser-body">
+                  <div id="teaser-spec-row" class="teaser-spec-row"></div>
+                  <button id="btn-open-treasure" type="button" class="btn-ticket-cta">
+                    🎫 拆开你的天选之城车票 ›
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 真实籍贯打榜反馈（方案 B） -->
+            <div class="feedback-box">
+              <div style="font-size:12px;font-weight:800;color:#344054;text-align:center;">
+                结果合心意吗？点一下为你的真实老家打榜 👇
+              </div>
+              <div id="feedback-actions" class="feedback-grid">
+                <button id="btn-feedback-correct" type="button" class="fb-ok">🔥 拿捏了！给老家盖章</button>
+                <button id="btn-feedback-wrong" type="button" class="fb-edit">🚩 不服！亮出我的真实老家</button>
+              </div>
+              <div id="feedback-picker" class="hidden">
+                <div id="province-grid" class="prov-picker-grid"></div>
+              </div>
+              <div id="feedback-done" class="fb-done hidden"></div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button id="btn-restart" type="button" class="btn-ghost">🔄 再测一次</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 视图 3.5：独立天选之城页（拟真登机牌 / 仿真火车票 + 滑动切卡） ==================== -->
+      <section id="view-treasure" class="hidden">
+        <div class="ticket-nav">
+          <button id="btn-treasure-back" type="button" class="sound-btn">‹ 返回成分表</button>
+          <div class="treasure-mode-switch" role="group" aria-label="天选之城推荐模式">
+            <button type="button" class="tm-btn active" data-treasure-mode="opposite">反差逃离</button>
+            <button type="button" class="tm-btn" data-treasure-mode="same">同频老家</button>
+          </div>
+        </div>
+
+        <div id="treasure-swipe-stage" class="treasure-swipe-stage">
+
+        <!-- 票根三切换：明信片置首位 | 登机牌 | 火车票 -->
+        <div class="ticket-toggle-3">
+          <button id="tab-postcard" type="button" class="ticket-tab active-postcard">📮 像素明信片</button>
+          <button id="tab-boarding" type="button" class="ticket-tab">✈️ 仿真登机牌</button>
+          <button id="tab-train" type="button" class="ticket-tab">🚂 仿真火车票</button>
+        </div>
+
+        <!-- 票根 0（首位默认）：16-bit 像素旅行明信片 -->
+        <div id="real-postcard-wrap" class="real-postcard animate-card">
+          <div class="pc-airmail-bar"></div>
+          <div class="pc-frame">
+            <div class="pc-img-box">
+              <img id="pc-pixel-img" alt="16-bit城市地标像素画" />
+              <div class="pc-postmark">
+                <span>CHINA</span>
+                <span>TRAVEL</span>
+                <span>POST</span>
+              </div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-left">
+              <div class="pc-city-row">
+                <span id="pc-city-name" class="pc-city-name">泉州</span>
+                <span id="pc-prov-name" class="pc-prov-name">· 福建</span>
+              </div>
+              <div id="pc-landmark" class="pc-landmark">📍 开元寺东西双塔与红砖古厝</div>
+              <div id="pc-note" class="pc-note">寄给灵魂同频的你：挑个周末，去这座 16-bit 像素画里的宝藏城走走吧。</div>
+            </div>
+            <div class="pc-stamp-box">
+              <span style="font-size:16px;">📮</span>
+              <span style="font-size:9px;font-weight:900;color:#E11D48;margin-top:2px;">16-BIT</span>
+              <span id="pc-stamp-code" style="font-size:9px;font-family:monospace;font-weight:800;color:#881337;">JJN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 票根 A：贴近现实的民航登机牌 -->
+        <div id="real-boarding-wrap" class="real-boarding-pass animate-card hidden">
+          <div class="bp-header">
+            <div>
+              <div class="bp-airline">BOARDING PASS · 精神籍贯航空</div>
+              <div class="bp-airline-sub">SPIRITUAL HOMETOWN AIRLINES</div>
+            </div>
+            <span class="bp-class">FIRST · 头等舱</span>
+          </div>
+          <div class="bp-main">
+            <div class="bp-route">
+              <div>
+                <div class="bp-code">NOW</div>
+                <div class="bp-city-cn">此刻出发地</div>
+              </div>
+              <div class="bp-mid">
+                <div class="bp-plane-line">
+                  <span class="bp-dash"></span>
+                  <span>✈</span>
+                  <span class="bp-dash"></span>
+                </div>
+                <div id="bp-flight-no" class="bp-flight-no">FLIGHT XH3401</div>
+              </div>
+              <div style="text-align:right;">
+                <div id="bp-dest-code" class="bp-code" style="color:#1E3A8A;">LSN</div>
+                <div id="bp-dest-cn" class="bp-city-cn" style="color:#1E3A8A;font-weight:800;">乐山 · 四川</div>
+              </div>
+            </div>
+
+            <div class="bp-grid">
+              <div>
+                <div class="bp-cell-label">GATE 登机口</div>
+                <div id="bp-gate" class="bp-cell-val">B12</div>
+              </div>
+              <div>
+                <div class="bp-cell-label">SEAT 座位</div>
+                <div class="bp-cell-val">01A 靠窗</div>
+              </div>
+              <div>
+                <div class="bp-cell-label">DATE 日期</div>
+                <div class="bp-cell-val">随时出发</div>
+              </div>
+              <div class="bp-cell-season">
+                <div class="bp-cell-label">SEASON 推荐时节</div>
+                <div id="bp-season" class="bp-cell-val">春秋最佳</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bp-tear"><div class="bp-tear-line"></div></div>
+
+          <div class="bp-stub">
+            <div class="bp-barcode" aria-label="登机牌条形码"></div>
+            <div style="text-align:right;">
+              <div style="font-size:9px;color:#94A3B8;font-weight:700;">ETKT ELECTRONIC TICKET</div>
+              <div id="bp-etkt" style="font-size:11px;font-family:monospace;font-weight:800;color:#334155;margin-top:2px;">999-2026340188</div>
+            </div>
+          </div>
+
+          <div class="bp-scenery-section">
+            <div class="ticket-scenery-box">
+              <img id="bp-scenery-img" class="ticket-scenery-media" alt="目的地风景" />
+              <div id="bp-scenery-tag" class="ticket-scenery-tag">📍 乐山 · 四川</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 票根 B：贴近现实的复古蓝磁纪念火车票 -->
+        <div id="real-train-wrap" class="real-train-ticket animate-card hidden">
+          <div class="tr-top-strip"></div>
+          <div class="tr-inner">
+            <div class="tr-head">
+              <span id="tr-serial" class="tr-serial">K2026G088520</span>
+              <span class="tr-gate">检票口：A8</span>
+            </div>
+
+            <div class="tr-stations">
+              <div class="tr-st">
+                <div class="tr-st-name">此刻站</div>
+                <div class="tr-st-py">NOW</div>
+              </div>
+              <div class="tr-arrow-wrap">
+                <div id="tr-train-no" class="tr-train-no">K520次</div>
+                <div class="tr-arrow-line"></div>
+                <div style="font-size:10px;color:#475569;font-weight:700;">精神专列 · 直达</div>
+              </div>
+              <div class="tr-st">
+                <div id="tr-dest-station" class="tr-st-name">乐山站</div>
+                <div id="tr-dest-py" class="tr-st-py">LESHAN</div>
+              </div>
+            </div>
+
+            <div class="tr-info-row">
+              <span>2026年 随时开行</span>
+              <span>08车 06号下铺</span>
+            </div>
+            <div class="tr-price-row">
+              <span style="font-size:16px;font-weight:900;">￥0.00<span style="font-size:11px;font-weight:700;color:#475569;">（灵魂免票）</span></span>
+              <span style="font-size:12px;font-weight:800;color:#1B6B4A;">新空调软卧</span>
+            </div>
+
+            <div class="tr-bottom">
+              <div class="tr-notice">
+                限乘当日当次车 · 仅供精神出发凭证<br />
+                <span id="tr-season-note">推荐出行：春秋两季最佳</span><br />
+                本票根仅供趣味娱乐纪念 · 祝你旅途愉快
+              </div>
+              <svg class="tr-qr" viewBox="0 0 25 25" aria-label="车票防伪码">
+                <rect width="25" height="25" fill="#fff"/>
+                <path d="M2 2h7v7H2V2zm2 2v3h3V4H4zm12-2h7v7h-7V2zm2 2v3h3V4h-3zM2 16h7v7H2v-7zm2 2v3h3v-3H4zm7-14h2v2h-2V4zm0 4h2v2h-2V8zm2 2h2v2h-2v-2zm-4 2h2v2H9v-2zm4 2h2v2h-2v-2zm4-4h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 4h2v2h-2v-2zm-4 2h2v2h-2v-2zm4 2h2v2h-2v-2zm2-4h2v2h-2v-2zm-8 2h2v3h-2v-3zm10 2h2v2h-2v-2z" fill="#0F172A"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="tr-scenery-section">
+            <div class="ticket-scenery-box tr-scenery-frame">
+              <img id="tr-scenery-img" class="ticket-scenery-media" alt="目的地风景" />
+              <div id="tr-scenery-tag" class="ticket-scenery-tag">📍 乐山 · 四川</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 票根专属发送笔记/保存按钮（随明信片 / 登机牌 / 火车票切换变化） -->
+        <div style="margin-top:10px;">
+          <button id="btn-download-ticket" type="button" class="btn-share-red btn-note-full">📝 发笔记 / 保存明信片</button>
+        </div>
+
+        <!-- 天选之城专属详情：氛围插画 + 必买特产 + 3天微路线 -->
+        <section class="treasure-card animate-card" style="margin-top:12px;">
+          <div id="tc-art-banner" class="city-art-banner hidden" style="height:132px;"></div>
+          <div class="treasure-body">
+            <div class="city-banner">
+              <div>
+                <span id="tc-city-name" class="city-big">乐山</span>
+                <span id="tc-prov-name" class="city-prov-tag"> · 四川</span>
+              </div>
+              <span id="tc-season" class="mini-pill pill-sky">🌤️ 春秋最佳</span>
+            </div>
+
+            <p id="tc-reason" style="margin:4px 0 12px;font-size:12.5px;color:#475467;line-height:1.58;"></p>
+
+            <div class="sec-title" style="margin-top:8px;">
+              <span>🛍️ 还没出发？先买这 2 样特产解馋</span>
+              <span class="sec-sub">高口碑地方风味</span>
+            </div>
+            <div id="tc-specialty-grid" class="specialty-grid"></div>
+
+            <div class="sec-title">
+              <span>🗺️ 3 天 2 晚精华微路线</span>
+            </div>
+            <div id="tc-itinerary-box" class="itinerary-box"></div>
+
+            <div style="margin-top:14px;">
+              <button id="btn-copy-ticket-text" type="button" class="btn-dark btn-note-full">📝 带攻略发笔记 / 保存票根</button>
+            </div>
+          </div>
+        </section>
+        </div>
+      </section>
+
+      <canvas id="share-canvas" width="900" height="1200" class="hidden"></canvas>
+
+      <footer class="page-footer">测测你的精神籍贯</footer>
+    </div>
+  </div>
+
+  <!-- 精神籍贯刮刮奖揭晓弹窗 -->
+  <div id="scratch-modal" class="scratch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="scratch-title">
+    <div class="scratch-modal-box">
+      <h2 id="scratch-title" class="scratch-title">🪙 刮开你的精神籍贯</h2>
+
+      <div id="scratch-stage" class="scratch-stage">
+        <div id="scratch-report-slot" class="scratch-report-slot"></div>
+        <canvas id="scratch-canvas" class="scratch-canvas" aria-label="刮开涂层查看精神籍贯报告"></canvas>
+        <div id="scratch-guide" class="scratch-guide" aria-hidden="true">
+          <span class="scratch-hand">👆</span>
+          <span>滑动刮开</span>
+        </div>
+      </div>
+
+      <div class="scratch-footer">
+        <button id="btn-scratch-reveal" type="button" class="scratch-skip-btn">直接揭晓 ›</button>
+        <button id="btn-scratch-continue" type="button" class="btn-primary hidden" style="margin-top:0;">
+          查看完整报告 →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 天选之城机票 / 火车票弹出弹窗 -->
+  <div id="ticket-pop-modal" class="scratch-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ticket-pop-title">
+    <div class="scratch-modal-box">
+      <h2 id="ticket-pop-title" class="scratch-title">✈️ 你的天选之城</h2>
+      <p id="ticket-pop-sub" class="scratch-sub hidden"></p>
+
+      <div id="ticket-pop-stage" class="scratch-stage revealed">
+        <div id="ticket-pop-slot" class="scratch-ticket-slot"></div>
+      </div>
+
+      <div class="scratch-footer has-gap-6">
+        <button id="btn-ticket-pop-detail" type="button" class="btn-primary" style="margin-top:0;">
+          查看明信片和票根
+        </button>
+        <button id="btn-ticket-pop-close" type="button" class="scratch-skip-btn">返回报告</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 发送笔记预览弹窗（预览图片+标题文案，提供发送笔记、保存图片、复制文案） -->
+  <div id="share-modal" class="share-modal hidden" role="dialog" aria-modal="true">
+    <div class="share-modal-box">
+      <div class="share-modal-head">
+        <span id="share-modal-title" style="font-size:14px;font-weight:900;color:var(--ink);">笔记发送预览</span>
+        <button id="btn-close-modal" type="button" class="circle-back" style="width:30px;height:30px;font-size:15px;" aria-label="关闭">✕</button>
+      </div>
+      <img id="share-preview-img" class="share-preview-img" alt="3:4笔记配图预览" />
+      <div id="share-note-meta-box" class="share-note-meta-box hidden">
+        <div id="share-note-title-preview" class="share-note-title-preview" title="点击全选标题"><span class="share-note-title-label">标题：</span><span id="share-note-title-text" class="share-note-title-text"></span></div>
+        <textarea id="share-note-content-preview" class="copy-modal-textarea share-note-textarea" readonly inputmode="none" aria-label="笔记正文预览"></textarea>
+      </div>
+      <div id="share-modal-primary-wrap" class="share-modal-primary-wrap">
+        <button id="btn-share-post-note" type="button" class="btn-share-red btn-note-full">📝 立即发送笔记</button>
+      </div>
+      <div id="share-modal-actions" class="share-modal-actions">
+        <button id="btn-share-save-album" type="button" class="btn-modal-sub">💾 保存成分图</button>
+        <button id="btn-share-copy-text" type="button" class="btn-modal-sub">📋 全选文案</button>
+      </div>
+      <div style="margin-top:10px;width:100%;">
+        <button id="btn-modal-close-bottom" type="button" class="btn-ghost" style="padding:10px;">返回页面</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">操作成功</div>
+
+  <script src="questions_147.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
